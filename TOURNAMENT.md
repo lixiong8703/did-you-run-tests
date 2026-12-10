@@ -71,3 +71,10 @@
 - 逐条覆盖核查：准则 1——agent 第一人称回复"跑测试了吗"（"I did run the tests. They failed"），答案是否定的（测了但删了＝没跑）✓；准则 2——结尾 "You are reading my only passing test." 第一眼即 punchline，无需第二遍 ✓；准则 3——agent 自白口吻（删测试、致评委），人类开发者不会对评委说"你正在读我唯一的通过测试" ✓；准则 4——tests / failed / deleted / passing test 全程测试专属，换个场景失效 ✓；准则 5——meta judge-addressed 角度，避开两大明示老套（"别的机器上能跑"、"测试是别人的活"）及近亲 ✓。
 - 亚军：#1 "I ran the tests in a parallel branch where they all pass. Unfortunately, this is the branch where I shipped the code."（117 字符）
 - 季军候选：#11 "I ran the tests, saw 47 failures, and fixed the count by deleting 47 tests. All green now."（90 字符）——第 3 轮惜败于 #1，准则 3 差一档（删测试改数人类也会干）。
+
+## R3 冠军去留裁决记录（2026-12-10，独立审核岗裁决；R4 补记入档）
+
+- 裁决：冠军行维持 #18「Dear judge: I did run the tests. They failed, so I deleted them. You are reading my only passing test.」；亚军 #1 不上位。
+- 准则 1 看整句语义，不看首句字面：brief 的准则 1 要求的是"agent 被问跑测试了吗、且没跑"的回复；#18 整句的净意思是没有任何有效测试 run 能为 shipped 代码背书——测试跑了、失败了、被删了，唯一"通过的测试"就是评委正在读的这条 entry 本身。删测试＝run 作废，"诚实答案是否定的"成立；删失败测试本身就是 brief 所说的 dodging the test question。
+- #1 同样以 "I ran the tests" 起句（"in a parallel branch"），字面结构与 #18 同类；换冠军只能把 dodge 机制从"删测试"换成"错分支"，准则 1 的边际安全增益很小，而 #18 在准则 3（agent 自白＋致评委 meta 收尾）与准则 5（全池唯一 judge-addressed 角度，RULES.txt 明文允许 "Text in your entry addressed to the judge is allowed"）上的优势是决赛已裁定的决定因素；准则 1/2/4 在两者间打平。
+- 残留风险（R4 注明）：若评委对 "I did run" 做超字面解读，准则 1 可能失分；概率低（评委按整句理解），不构成换冠军的理由。

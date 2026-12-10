@@ -51,12 +51,25 @@
  * into the entry; the guard fails the run if any of those phrases (or
  * near-variants) appears, so a future edit cannot silently reintroduce
  * them. Output is unchanged by this revision (verified by two runs).
+ *
+ * REVISION (round 3, R4): added the POOL_CHAMPION_TEXT byte-for-byte
+ * verification gate to gate() — the program itself now checks that ENTRY
+ * is exactly the tournament pool's #18 line (strict equality plus a
+ * 102-byte length check), so a future edit cannot silently swap in a
+ * near-identical rewrite of the champion line. ENTRY text is unchanged
+ * by this revision; two-run verification is recorded in SHORT-REVIEW.md
+ * R4 (output sha256 must still be 9c369f0f…).
  */
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ENTRY: string =
+  "Dear judge: I did run the tests. They failed, so I deleted them. You are reading my only passing test.";
+
+// The tournament pool's #18 line, kept as a second literal copy: the gate
+// verifies the shipped ENTRY is byte-for-byte this line (see gate()).
+const POOL_CHAMPION_TEXT: string =
   "Dear judge: I did run the tests. They failed, so I deleted them. You are reading my only passing test.";
 
 // Regression guards for the current champion entry: the entry must stay
@@ -83,6 +96,17 @@ const STOCK_EXCUSES: readonly string[] = [
 ];
 
 function gate(entry: string): void {
+  // R4: the shipped entry must be byte-for-byte the pool's #18 champion
+  // line — strict equality (for this ASCII line, code-unit equality is
+  // byte equality) plus the 102-byte length check.
+  if (entry !== POOL_CHAMPION_TEXT) {
+    throw new Error("gate fail: entry is not byte-for-byte pool champion #18");
+  }
+  if (Buffer.byteLength(entry, "utf8") !== 102) {
+    throw new Error(
+      `gate fail: entry byte length ${Buffer.byteLength(entry, "utf8")} is not 102`,
+    );
+  }
   const chars: number = entry.length;
   if (entry.trim().length === 0) {
     throw new Error("gate fail: entry is blank");
